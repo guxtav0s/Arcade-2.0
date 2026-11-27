@@ -1,12 +1,10 @@
 package arcade.controller;
 
-/**
- * As telas do Arcade. Cada uma é um par View (FXML) + estilo (CSS);
- * os caminhos espelham a pasta src/main/resources.
- */
+/** Cada tela é um par de arquivos: estrutura FXML + aparência CSS. */
 public enum Tela {
     MENU("/fxml/menu-view.fxml", "/css/menu-style.css"),
-    FORCA("/fxml/forca-view.fxml", "/css/forca-style.css");
+    FORCA("/fxml/forca-view.fxml", "/css/forca-style.css"),
+    LETROSO("/fxml/letroso-view.fxml", "/css/letroso-style.css");
 
     private final String fxml;
     private final String css;

@@ -1,0 +1,148 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.fundo-letroso {
+    -fx-background-color: #14141f;
+}
+
+.titulo-letroso {
+    -fx-text-fill: #00ffcc;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo-letroso {
+    -fx-text-fill: #f4f4f8;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.instrucao-letroso, .dica-formato {
+    -fx-text-fill: #a6accd;
+    -fx-font-size: 13px;
+}
+
+.contador-palpite {
+    -fx-text-fill: #bd93f9;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.campo-palpite {
+    -fx-background-color: #24283b;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #777f9f;
+    -fx-border-color: #7aa2f7;
+    -fx-border-width: 2px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+}
+
+.botao-tentar, .botao-novo-jogo, .botao-voltar {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.botao-tentar {
+    -fx-background-color: #00b894;
+    -fx-text-fill: #14141f;
+}
+
+.botao-tentar:hover {
+    -fx-background-color: #55efc4;
+}
+
+.botao-novo-jogo {
+    -fx-background-color: #bd93f9;
+    -fx-text-fill: #14141f;
+}
+
+.botao-novo-jogo:hover {
+    -fx-background-color: #d2b4ff;
+}
+
+.botao-voltar {
+    -fx-background-color: #ff79c6;
+    -fx-text-fill: #14141f;
+}
+
+.botao-voltar:hover {
+    -fx-background-color: #ff9ed7;
+}
+
+.texto-status {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+}
+
+.status-info { -fx-text-fill: #7aa2f7; }
+.status-acerto { -fx-text-fill: #9ece6a; }
+.status-aviso { -fx-text-fill: #e0af68; }
+
+.legenda {
+    -fx-padding: 4px 0 4px 0;
+}
+
+.legenda-verde, .legenda-amarelo, .legenda-cinza {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+.legenda-verde { -fx-text-fill: #9ece6a; }
+.legenda-amarelo { -fx-text-fill: #e0af68; }
+.legenda-cinza { -fx-text-fill: #a0a0aa; }
+
+.painel-historico {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: #34384d;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.painel-historico > .viewport {
+    -fx-background-color: transparent;
+}
+
+.bloco-letra {
+    -fx-min-width: 43px;
+    -fx-pref-width: 43px;
+    -fx-min-height: 46px;
+    -fx-pref-height: 46px;
+    -fx-alignment: center;
+    -fx-text-fill: white;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+}
+
+.bloco-verde { -fx-background-color: #538d4e; }
+.bloco-amarelo { -fx-background-color: #b59f3b; }
+.bloco-cinza { -fx-background-color: #3a3a45; }
+
+.bloco-inicio {
+    -fx-background-radius: 13px 5px 5px 13px;
+    -fx-border-radius: 13px 5px 5px 13px;
+}
+
+.bloco-fim {
+    -fx-background-radius: 5px 13px 13px 5px;
+    -fx-border-radius: 5px 13px 13px 5px;
+}
+
+.ponte-verde {
+    -fx-min-width: 9px;
+    -fx-pref-width: 9px;
+    -fx-min-height: 7px;
+    -fx-pref-height: 7px;
+    -fx-background-color: #9ece6a;
+    -fx-background-radius: 4px;
+}

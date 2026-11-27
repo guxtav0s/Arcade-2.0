@@ -5,8 +5,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
-
-<!-- O CSS (css/menu-style.css) é vinculado à Scene pelo Navegador, não por aqui -->
 <BorderPane prefHeight="600.0" prefWidth="800.0"
             styleClass="fundo-arcade"
             xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
@@ -14,40 +12,28 @@
 
     <center>
         <VBox alignment="CENTER" spacing="18.0" BorderPane.alignment="CENTER">
-
             <Label styleClass="titulo-arcade" text="★ ARCADE JAVA ★" />
-
             <Label styleClass="subtitulo-arcade" text="ESCOLHA SEU JOGO">
                 <VBox.margin>
                     <Insets bottom="20.0" />
                 </VBox.margin>
             </Label>
 
-            <!-- Você pode combinar duas classes separando por vírgula -->
             <Button onAction="#abrirForca" prefHeight="50.0" prefWidth="260.0"
-                    styleClass="botao-jogo, borda-forca"
-                    text="1. JOGO DA FORCA" />
-
-            <Button  prefHeight="50.0" prefWidth="260.0"
-                    styleClass="botao-jogo, borda-velha"
-                    text="2. JOGO DA VELHA" />
-
-            <Button  prefHeight="50.0" prefWidth="260.0"
-                    styleClass="botao-jogo, borda-numero"
-                    text="3. ADIVINHE O NÚMERO" />
-
+                    styleClass="botao-jogo, borda-forca" text="1. JOGO DA FORCA" />
             <Button prefHeight="50.0" prefWidth="260.0"
-                    styleClass="botao-jogo, borda-tetris"
-                    text="4. TETRIS"/>
+                    styleClass="botao-jogo, borda-velha" text="2. JOGO DA VELHA" />
+            <Button onAction="#abrirLetroso" prefHeight="50.0" prefWidth="260.0"
+                    styleClass="botao-jogo, borda-letroso" text="3. LETROSO" />
+            <Button prefHeight="50.0" prefWidth="260.0"
+                    styleClass="botao-jogo, borda-tetris" text="4. TETRIS" />
 
             <Button onAction="#sair" prefHeight="40.0" prefWidth="260.0"
-                    styleClass="botao-sair"
-                    text="SAIR DO ARCADE">
+                    styleClass="botao-sair" text="SAIR DO ARCADE">
                 <VBox.margin>
                     <Insets top="20.0" />
                 </VBox.margin>
             </Button>
-
         </VBox>
     </center>
 
@@ -58,5 +44,4 @@
             </BorderPane.margin>
         </Label>
     </bottom>
-
 </BorderPane>

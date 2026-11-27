@@ -6,15 +6,17 @@ import javafx.fxml.FXML;
 
 import java.io.IOException;
 
-/**
- * Controller do menu: recebe os cliques da View (menu-view.fxml) e decide para onde ir.
- * O menu não guarda dados, então não tem Model.
- */
+/** Controller do menu: recebe os cliques e escolhe para qual tela navegar. */
 public class MenuController {
 
     @FXML
     private void abrirForca(ActionEvent event) throws IOException {
         Navegador.irPara(event, Tela.FORCA);
+    }
+
+    @FXML
+    private void abrirLetroso(ActionEvent event) throws IOException {
+        Navegador.irPara(event, Tela.LETROSO);
     }
 
     @FXML

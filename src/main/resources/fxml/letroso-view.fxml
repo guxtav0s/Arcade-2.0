@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="680.0" prefWidth="850.0"
+            styleClass="fundo-letroso"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="arcade.controller.LetrosoController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="18.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="20.0" right="24.0" bottom="10.0" left="24.0" />
+            </padding>
+            <Button onAction="#voltarMenu" styleClass="botao-voltar" text="← MENU" />
+            <Label styleClass="titulo-letroso" text="LETROSO" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblQuantidade" styleClass="contador-palpite" text="Palpites: 0" />
+            <Button onAction="#novoJogo" styleClass="botao-novo-jogo" text="NOVO JOGO" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="14.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="8.0" right="26.0" bottom="20.0" left="26.0" />
+            </padding>
+
+            <Label styleClass="subtitulo-letroso" text="DESCUBRA A PALAVRA SECRETA" />
+            <Label styleClass="instrucao-letroso"
+                   text="Ela tem de 2 a 10 letras. O tamanho não é revelado no início." />
+
+            <HBox alignment="CENTER" spacing="10.0">
+                <TextField fx:id="txtPalpite" onAction="#aoTentarPalavra"
+                           prefHeight="46.0" prefWidth="270.0"
+                           promptText="Digite uma palavra" styleClass="campo-palpite" />
+                <Button fx:id="btnTentar" onAction="#aoTentarPalavra"
+                        prefHeight="46.0" prefWidth="120.0"
+                        styleClass="botao-tentar" text="TENTAR" />
+            </HBox>
+
+            <Label fx:id="lblStatus" styleClass="texto-status, status-info"
+                   text="Digite uma palavra e pressione Enter." wrapText="true" />
+
+            <HBox alignment="CENTER" spacing="16.0" styleClass="legenda">
+                <Label styleClass="legenda-verde" text="VERDE: letra na ordem" />
+                <Label styleClass="legenda-amarelo" text="AMARELO: existe, mas fora da ordem" />
+                <Label styleClass="legenda-cinza" text="CINZA: não existe" />
+            </HBox>
+            <Label styleClass="dica-formato"
+                   text="Pontas arredondadas indicam início/fim; pontes verdes indicam letras vizinhas." />
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefViewportHeight="300.0"
+                        styleClass="painel-historico" VBox.vgrow="ALWAYS">
+                <content>
+                    <VBox fx:id="boxHistorico" alignment="CENTER" spacing="9.0">
+                        <padding>
+                            <Insets top="12.0" right="8.0" bottom="12.0" left="8.0" />
+                        </padding>
+                    </VBox>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>
