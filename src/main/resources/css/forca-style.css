@@ -1,0 +1,110 @@
+/* Fundo exclusivo do Jogo da Forca */
+.fundo-forca {
+    -fx-background-color: #1a1b26;
+}
+
+/* Título */
+.titulo-forca {
+    -fx-text-fill: #7aa2f7;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+/* Traços da palavra secreta (_ _ _ _) */
+.palavra-secreta {
+    -fx-text-fill: #c0caf5;
+    -fx-font-size: 44px;
+    -fx-font-weight: bold;
+}
+
+/* Contador de tentativas */
+.texto-tentativas {
+    -fx-text-fill: #f7768e;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* Lista de letras já tentadas */
+.texto-letras-tentadas {
+    -fx-text-fill: #9ece6a;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+/* Campo onde o jogador digita a letra */
+.campo-letra {
+    -fx-background-color: #24283b;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #7aa2f7;
+    -fx-border-width: 2px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* Botão Tentar */
+.botao-tentar {
+    -fx-background-color: #7aa2f7;
+    -fx-text-fill: #1a1b26;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.botao-tentar:hover {
+    -fx-background-color: #89b4fa;
+}
+
+/* Botão Jogar Novamente */
+.botao-reiniciar {
+    -fx-background-color: #9ece6a;
+    -fx-text-fill: #1a1b26;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.botao-reiniciar:hover {
+    -fx-background-color: #b9f27c;
+}
+
+/* Botão Voltar */
+.botao-voltar {
+    -fx-background-color: #f7768e;
+    -fx-text-fill: #1a1b26;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.botao-voltar:hover {
+    -fx-background-color: #ff9e64;
+}
+
+/* Mensagem de status/aviso */
+.texto-status {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* Cores da mensagem de status.
+   O Controller só troca a classe (status-info, status-acerto...); a cor fica aqui. */
+.status-info {
+    -fx-text-fill: #7aa2f7;
+}
+
+.status-acerto {
+    -fx-text-fill: #9ece6a;
+}
+
+.status-erro {
+    -fx-text-fill: #f7768e;
+}
+
+.status-aviso {
+    -fx-text-fill: #e0af68;
+}

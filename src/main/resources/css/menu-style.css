@@ -1,0 +1,81 @@
+/* Fundo principal da tela */
+.fundo-arcade {
+    -fx-background-color: #14141f;
+}
+
+/* Título principal */
+.titulo-arcade {
+    -fx-text-fill: #00ffcc;
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+}
+
+/* Subtítulo */
+.subtitulo-arcade {
+    -fx-text-fill: #a6accd;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Estilo base dos botões de jogos */
+.botao-jogo {
+    -fx-background-color: #292d3e;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-border-width: 2px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+/* Efeito ao passar o mouse (Hover) - exclusivo do CSS */
+.botao-jogo:hover {
+    -fx-background-color: #3a3f58;
+    -fx-scale-x: 1.03; /* Aumenta levemente o botão */
+    -fx-scale-y: 1.03;
+}
+
+/* Efeito ao clicar (Pressed) */
+.botao-jogo:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* Cores específicas de borda para cada jogo */
+.borda-forca {
+    -fx-border-color: #00ffcc;
+}
+
+.borda-velha {
+    -fx-border-color: #ff79c6;
+}
+
+.borda-numero {
+    -fx-border-color: #bd93f9;
+}
+
+.borda-tetris{
+    -fx-border-color: #FAEB92
+}
+
+/* Botão Sair */
+.botao-sair {
+    -fx-background-color: #ff5555;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.botao-sair:hover {
+    -fx-background-color: #ff3333;
+}
+
+/* Rodapé */
+.rodape-arcade {
+    -fx-text-fill: #676e95;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}

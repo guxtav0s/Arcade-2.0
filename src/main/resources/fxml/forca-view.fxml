@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600.0" prefWidth="800.0"
+            styleClass="fundo-forca"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="arcade.controller.ForcaController">
+
+    <!-- TOPO: Botão Voltar e Tentativas -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="25.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="10.0" left="25.0" right="25.0" top="25.0" />
+            </padding>
+            <Button onAction="#voltarMenu" styleClass="botao-voltar" text="← VOLTAR AO MENU" />
+            <Label fx:id="lblTentativas" styleClass="texto-tentativas" text="Tentativas: 6" />
+        </HBox>
+    </top>
+
+    <!-- CENTRO: Área do Jogo -->
+    <center>
+        <VBox alignment="CENTER" spacing="22.0" BorderPane.alignment="CENTER">
+
+            <Label styleClass="titulo-forca" text="JOGO DA FORCA" />
+
+            <Label fx:id="lblPalavra" styleClass="palavra-secreta" text="_ _ _ _ _" />
+
+            <Label fx:id="lblLetrasTentadas" styleClass="texto-letras-tentadas" text="Letras tentadas: []" />
+
+            <HBox alignment="CENTER" spacing="12.0">
+                <TextField fx:id="txtLetra" alignment="CENTER" onAction="#aoTentarLetra" prefHeight="48.0" prefWidth="70.0"
+                           promptText="A-Z" styleClass="campo-letra" />
+                <Button fx:id="btnTentar" onAction="#aoTentarLetra" prefHeight="48.0" prefWidth="130.0"
+                        styleClass="botao-tentar" text="TENTAR" />
+            </HBox>
+
+            <Label fx:id="lblStatus" styleClass="texto-status, status-info" text="Digite uma letra para começar!" />
+
+            <Button fx:id="btnNovoJogo" onAction="#iniciarNovoJogo" prefHeight="45.0" prefWidth="220.0"
+                    styleClass="botao-reiniciar" text="JOGAR NOVAMENTE" visible="false" />
+
+        </VBox>
+    </center>
+
+</BorderPane>
