@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="rootPane" prefHeight="680.0" prefWidth="850.0"
+            styleClass="fundo-tetris"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="arcade.controller.TetrisController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="18.0" right="24.0" bottom="10.0" left="24.0" />
+            </padding>
+            <Button focusTraversable="false" onAction="#voltarMenu" styleClass="botao-voltar" text="← MENU" />
+            <Label styleClass="titulo-tetris" text="TETRIS" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnPausar" focusTraversable="false" onAction="#alternarPausa"
+                    styleClass="botao-pausar" text="PAUSAR" />
+            <Button focusTraversable="false" onAction="#novoJogo" styleClass="botao-novo-jogo" text="NOVO JOGO" />
+        </HBox>
+    </top>
+
+    <center>
+        <HBox alignment="CENTER" spacing="28.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="8.0" right="24.0" bottom="20.0" left="24.0" />
+            </padding>
+
+            <StackPane styleClass="moldura-tabuleiro">
+                <Canvas fx:id="canvasTabuleiro" height="560.0" width="280.0" />
+                <VBox fx:id="overlayMensagem" alignment="CENTER" spacing="10.0"
+                      styleClass="overlay-tetris" visible="false">
+                    <Label fx:id="lblOverlayTitulo" styleClass="overlay-titulo" text="PAUSADO" />
+                    <Label fx:id="lblOverlaySubtitulo" styleClass="overlay-subtitulo"
+                           text="Pressione P para continuar" wrapText="true" />
+                </VBox>
+            </StackPane>
+
+            <VBox alignment="TOP_CENTER" prefWidth="230.0" spacing="14.0">
+                <VBox alignment="CENTER" spacing="8.0" styleClass="painel-lateral">
+                    <Label styleClass="rotulo-painel" text="PRÓXIMA PEÇA" />
+                    <Canvas fx:id="canvasProxima" height="96.0" width="128.0" />
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="10.0" styleClass="painel-lateral">
+                    <VBox alignment="CENTER" spacing="2.0">
+                        <Label styleClass="rotulo-painel" text="PONTUAÇÃO" />
+                        <Label fx:id="lblPontuacao" styleClass="valor-painel" text="0" />
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="2.0">
+                        <Label styleClass="rotulo-painel" text="NÍVEL" />
+                        <Label fx:id="lblNivel" styleClass="valor-nivel" text="1" />
+                    </VBox>
+                    <VBox alignment="CENTER" spacing="2.0">
+                        <Label styleClass="rotulo-painel" text="LINHAS" />
+                        <Label fx:id="lblLinhas" styleClass="valor-linhas" text="0" />
+                    </VBox>
+                </VBox>
+
+                <VBox alignment="CENTER_LEFT" spacing="5.0" styleClass="painel-lateral">
+                    <Label styleClass="rotulo-painel" text="CONTROLES" />
+                    <Label styleClass="texto-controle" text="← / → : Mover" />
+                    <Label styleClass="texto-controle" text="↑ : Girar peça" />
+                    <Label styleClass="texto-controle" text="↓ : Descer rápido" />
+                    <Label styleClass="texto-controle" text="Espaço : Queda instantânea" />
+                    <Label styleClass="texto-controle" text="P : Pausar / Retomar" />
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

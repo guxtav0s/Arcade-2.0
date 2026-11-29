@@ -25,7 +25,7 @@
                     styleClass="botao-jogo, borda-velha" text="2. JOGO DA VELHA" />
             <Button onAction="#abrirLetroso" prefHeight="50.0" prefWidth="260.0"
                     styleClass="botao-jogo, borda-letroso" text="3. LETROSO" />
-            <Button prefHeight="50.0" prefWidth="260.0"
+            <Button onAction="#abrirTetris" prefHeight="50.0" prefWidth="260.0"
                     styleClass="botao-jogo, borda-tetris" text="4. TETRIS" />
 
             <Button onAction="#sair" prefHeight="40.0" prefWidth="260.0"

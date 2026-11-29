@@ -1,0 +1,113 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.fundo-tetris {
+    -fx-background-color: #14141f;
+}
+
+.titulo-tetris {
+    -fx-text-fill: #FAEB92;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.botao-voltar, .botao-novo-jogo, .botao-pausar {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-padding: 8px 14px;
+    -fx-cursor: hand;
+}
+
+.botao-voltar {
+    -fx-background-color: #ff79c6;
+    -fx-text-fill: #14141f;
+}
+
+.botao-voltar:hover {
+    -fx-background-color: #ff9ed7;
+}
+
+.botao-pausar {
+    -fx-background-color: #7aa2f7;
+    -fx-text-fill: #14141f;
+}
+
+.botao-pausar:hover {
+    -fx-background-color: #9ab8ff;
+}
+
+.botao-novo-jogo {
+    -fx-background-color: #FAEB92;
+    -fx-text-fill: #14141f;
+}
+
+.botao-novo-jogo:hover {
+    -fx-background-color: #fff3b0;
+}
+
+.moldura-tabuleiro {
+    -fx-background-color: #1a1b26;
+    -fx-border-color: #FAEB92;
+    -fx-border-width: 2px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 4px;
+}
+
+.painel-lateral {
+    -fx-background-color: #1f2233;
+    -fx-border-color: #3a3f58;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 16px;
+}
+
+.rotulo-painel {
+    -fx-text-fill: #a6accd;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.valor-painel {
+    -fx-text-fill: #FAEB92;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.valor-nivel {
+    -fx-text-fill: #00ffcc;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.valor-linhas {
+    -fx-text-fill: #bd93f9;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.texto-controle {
+    -fx-text-fill: #c0caf5;
+    -fx-font-size: 12px;
+}
+
+.overlay-tetris {
+    -fx-background-color: rgba(20, 20, 31, 0.86);
+    -fx-padding: 20px;
+}
+
+.overlay-titulo {
+    -fx-text-fill: #FAEB92;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.overlay-subtitulo {
+    -fx-text-fill: #f4f4f8;
+    -fx-font-size: 13px;
+    -fx-text-alignment: center;
+}

@@ -20,6 +20,11 @@ public class MenuController {
     }
 
     @FXML
+    private void abrirTetris(ActionEvent event) throws IOException {
+        Navegador.irPara(event, Tela.TETRIS);
+    }
+
+    @FXML
     private void sair() {
         Platform.exit();
     }
