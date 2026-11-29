@@ -4,6 +4,8 @@ import arcade.models.JogoLetroso;
 import arcade.models.JogoLetroso.Casa;
 import arcade.models.JogoLetroso.EstadoLetra;
 import arcade.models.JogoLetroso.Tentativa;
+import arcade.models.Leaderboard;
+import arcade.models.Leaderboard.Jogo;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -27,6 +29,8 @@ public class LetrosoController {
     @FXML private VBox boxHistorico;
 
     private final JogoLetroso jogo = new JogoLetroso();
+    private final Leaderboard leaderboard = new Leaderboard();
+    private long inicioPartidaNs;
 
     private enum Tom {
         INFO("status-info"),
@@ -42,6 +46,7 @@ public class LetrosoController {
 
     @FXML
     public void initialize() {
+        inicioPartidaNs = System.nanoTime();
         atualizarContador();
         mostrarStatus("Digite uma palavra de 2 a 10 letras e pressione Enter.", Tom.INFO);
         txtPalpite.requestFocus();
@@ -59,7 +64,10 @@ public class LetrosoController {
             atualizarContador();
 
             if (tentativa.isAcertou()) {
-                mostrarStatus("Parabéns! Você descobriu: " + jogo.getPalavraSecreta(), Tom.ACERTO);
+                long segundos = Math.max(1L, (System.nanoTime() - inicioPartidaNs) / 1_000_000_000L);
+                leaderboard.registrar(Jogo.LETROSO, Leaderboard.getJogadorAtual(), segundos);
+                mostrarStatus("Parabéns! Você descobriu: " + jogo.getPalavraSecreta()
+                        + " (" + segundos + "s - salvo no Leaderboard!)", Tom.ACERTO);
                 txtPalpite.setDisable(true);
                 btnTentar.setDisable(true);
             } else {
@@ -73,6 +81,7 @@ public class LetrosoController {
     @FXML
     private void novoJogo() {
         jogo.iniciarNovoJogo();
+        inicioPartidaNs = System.nanoTime();
         boxHistorico.getChildren().clear();
         txtPalpite.clear();
         txtPalpite.setDisable(false);

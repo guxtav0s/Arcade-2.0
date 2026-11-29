@@ -110,4 +110,26 @@ class JogoTetrisTest {
         assertTrue(jogo.isGameOver());
         assertFalse(jogo.moverBaixo());
     }
+
+    @Test
+    void deveSegurarETrocarPecaApenasUmaVezPorJogada() {
+        JogoTetris jogo = new JogoTetris(List.of(TipoPeca.T, TipoPeca.I, TipoPeca.L));
+
+        assertEquals(TipoPeca.T, jogo.getPecaAtual());
+        assertNull(jogo.getPecaReservada());
+
+        // Primeiro hold guarda T e puxa I (próxima)
+        assertTrue(jogo.segurarPeca());
+        assertEquals(TipoPeca.T, jogo.getPecaReservada());
+        assertEquals(TipoPeca.I, jogo.getPecaAtual());
+        assertEquals(TipoPeca.L, jogo.getProximaPeca());
+
+        // Não pode segurar novamente antes de fixar a peça
+        assertFalse(jogo.segurarPeca());
+
+        // Após fixar a peça, pode trocar I por T
+        jogo.quedaRapida();
+        assertTrue(jogo.segurarPeca());
+        assertEquals(TipoPeca.T, jogo.getPecaAtual());
+    }
 }

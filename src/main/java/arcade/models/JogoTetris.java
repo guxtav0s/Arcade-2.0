@@ -82,6 +82,8 @@ public class JogoTetris {
     private int pecaColuna;
 
     private TipoPeca proximaPeca;
+    private TipoPeca pecaReservada;
+    private boolean jaSegurouNestaJogada;
     private int pontuacao;
     private int linhasEliminadas;
     private int nivel;
@@ -115,9 +117,12 @@ public class JogoTetris {
         nivel = 1;
         gameOver = false;
         pausado = false;
+        pecaReservada = null;
+        jaSegurouNestaJogada = false;
 
         proximaPeca = sortearProximaPeca();
         gerarNovaPeca();
+        jaSegurouNestaJogada = false;
     }
 
     public boolean moverEsquerda() {
@@ -205,6 +210,27 @@ public class JogoTetris {
         }
     }
 
+    /**
+     * Segura a peça atual na reserva para usar depois (ou troca com a peça já reservada).
+     * Só pode ser usado uma vez por peça colocada no tabuleiro.
+     */
+    public boolean segurarPeca() {
+        if (!podeAgir() || jaSegurouNestaJogada) {
+            return false;
+        }
+        jaSegurouNestaJogada = true;
+        if (pecaReservada == null) {
+            pecaReservada = pecaAtual;
+            gerarNovaPeca();
+        } else {
+            TipoPeca anterior = pecaAtual;
+            pecaAtual = pecaReservada;
+            pecaReservada = anterior;
+            posicionarPecaNoTopo();
+        }
+        return true;
+    }
+
     /** Calcula a linha onde a peça atual pararia se caísse direto (peça fantasma). */
     public int calcularLinhaFantasma() {
         int linha = pecaLinha;
@@ -244,6 +270,7 @@ public class JogoTetris {
         }
 
         gerarNovaPeca();
+        jaSegurouNestaJogada = false;
     }
 
     private int limparLinhasCompletas() {
@@ -294,6 +321,10 @@ public class JogoTetris {
     private void gerarNovaPeca() {
         pecaAtual = proximaPeca;
         proximaPeca = sortearProximaPeca();
+        posicionarPecaNoTopo();
+    }
+
+    private void posicionarPecaNoTopo() {
         formaAtual = pecaAtual.getFormaCopia();
         pecaLinha = 0;
         pecaColuna = (LARGURA - formaAtual[0].length) / 2;
@@ -376,6 +407,14 @@ public class JogoTetris {
 
     public TipoPeca getProximaPeca() {
         return proximaPeca;
+    }
+
+    public TipoPeca getPecaReservada() {
+        return pecaReservada;
+    }
+
+    public boolean isJaSegurouNestaJogada() {
+        return jaSegurouNestaJogada;
     }
 
     public int getPontuacao() {

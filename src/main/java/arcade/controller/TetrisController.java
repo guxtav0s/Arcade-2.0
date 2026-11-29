@@ -2,6 +2,8 @@ package arcade.controller;
 
 import arcade.models.JogoTetris;
 import arcade.models.JogoTetris.TipoPeca;
+import arcade.models.Leaderboard;
+import arcade.models.Leaderboard.Jogo;
 import javafx.animation.AnimationTimer;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -25,11 +27,12 @@ import java.io.IOException;
 public class TetrisController {
 
     private static final int TAMANHO_CELULA = 28;
-    private static final int TAMANHO_PREVIEW = 22;
+    private static final int TAMANHO_PREVIEW = 20;
 
     @FXML private BorderPane rootPane;
     @FXML private Canvas canvasTabuleiro;
     @FXML private Canvas canvasProxima;
+    @FXML private Canvas canvasReserva;
     @FXML private Label lblPontuacao;
     @FXML private Label lblNivel;
     @FXML private Label lblLinhas;
@@ -39,8 +42,10 @@ public class TetrisController {
     @FXML private Label lblOverlaySubtitulo;
 
     private final JogoTetris jogo = new JogoTetris();
+    private final Leaderboard leaderboard = new Leaderboard();
     private AnimationTimer gameLoop;
     private long ultimoTickNs;
+    private boolean pontuacaoRegistrada;
 
     @FXML
     public void initialize() {
@@ -87,6 +92,10 @@ public class TetrisController {
                     jogo.quedaRapida();
                     ultimoTickNs = System.nanoTime();
                     break;
+                case C:
+                case SHIFT:
+                    jogo.segurarPeca();
+                    break;
                 case P:
                     jogo.alternarPausa();
                     break;
@@ -125,6 +134,7 @@ public class TetrisController {
     @FXML
     private void novoJogo() {
         jogo.iniciarNovoJogo();
+        pontuacaoRegistrada = false;
         ultimoTickNs = System.nanoTime();
         atualizarTela();
     }
@@ -146,17 +156,20 @@ public class TetrisController {
 
     private void atualizarTela() {
         desenharTabuleiro();
-        desenharProximaPeca();
+        desenharPecaNoCanvas(canvasProxima, jogo.getProximaPeca());
+        desenharPecaNoCanvas(canvasReserva, jogo.getPecaReservada());
         lblPontuacao.setText(String.valueOf(jogo.getPontuacao()));
         lblNivel.setText(String.valueOf(jogo.getNivel()));
         lblLinhas.setText(String.valueOf(jogo.getLinhasEliminadas()));
 
         if (jogo.isGameOver()) {
+            registrarPontuacaoSeNecessario();
             btnPausar.setDisable(true);
             btnPausar.setText("PAUSAR");
             overlayMensagem.setVisible(true);
             lblOverlayTitulo.setText("FIM DE JOGO");
-            lblOverlaySubtitulo.setText("Pontuação final: " + jogo.getPontuacao() + "\nClique em NOVO JOGO para tentar de novo.");
+            lblOverlaySubtitulo.setText("Pontuação final: " + jogo.getPontuacao()
+                    + "\nSalvo no Leaderboard!\nClique em NOVO JOGO para tentar de novo.");
         } else if (jogo.isPausado()) {
             btnPausar.setDisable(false);
             btnPausar.setText("RETOMAR");
@@ -232,20 +245,26 @@ public class TetrisController {
         }
     }
 
-    private void desenharProximaPeca() {
-        GraphicsContext gc = canvasProxima.getGraphicsContext2D();
-        double largura = canvasProxima.getWidth();
-        double altura = canvasProxima.getHeight();
+    private void registrarPontuacaoSeNecessario() {
+        if (!pontuacaoRegistrada && jogo.getPontuacao() > 0) {
+            leaderboard.registrar(Jogo.TETRIS, Leaderboard.getJogadorAtual(), jogo.getPontuacao());
+            pontuacaoRegistrada = true;
+        }
+    }
+
+    private void desenharPecaNoCanvas(Canvas canvas, TipoPeca peca) {
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+        double largura = canvas.getWidth();
+        double altura = canvas.getHeight();
 
         gc.setFill(Color.web("#14141f"));
         gc.fillRect(0, 0, largura, altura);
 
-        TipoPeca proxima = jogo.getProximaPeca();
-        if (proxima == null) {
+        if (peca == null) {
             return;
         }
 
-        boolean[][] forma = proxima.getFormaCopia();
+        boolean[][] forma = peca.getFormaCopia();
         int minL = forma.length, maxL = -1;
         int minC = forma[0].length, maxC = -1;
         for (int l = 0; l < forma.length; l++) {
@@ -264,7 +283,7 @@ public class TetrisController {
         double offsetX = (largura - larguraPeca) / 2.0;
         double offsetY = (altura - alturaPeca) / 2.0;
 
-        Color cor = Color.web(proxima.getCorHex());
+        Color cor = Color.web(peca.getCorHex());
         for (int l = minL; l <= maxL; l++) {
             for (int c = minC; c <= maxC; c++) {
                 if (forma[l][c]) {

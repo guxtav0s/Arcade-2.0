@@ -1,0 +1,116 @@
+.root {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+}
+
+.fundo-leaderboard {
+    -fx-background-color: #14141f;
+}
+
+.titulo-leaderboard {
+    -fx-text-fill: #FAEB92;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo-retro {
+    -fx-text-fill: #00ffcc;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.botao-voltar, .botao-limpar {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-padding: 8px 14px;
+    -fx-cursor: hand;
+}
+
+.botao-voltar {
+    -fx-background-color: #ff79c6;
+    -fx-text-fill: #14141f;
+}
+
+.botao-voltar:hover {
+    -fx-background-color: #ff9ed7;
+}
+
+.botao-limpar {
+    -fx-background-color: #ff5555;
+    -fx-text-fill: #ffffff;
+}
+
+.botao-limpar:hover {
+    -fx-background-color: #ff7777;
+}
+
+.cartao-jogo {
+    -fx-background-color: #1a1c2b;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 14px;
+    -fx-min-width: 250px;
+}
+
+.borda-tetris { -fx-border-color: #FAEB92; }
+.borda-forca { -fx-border-color: #00ffcc; }
+.borda-letroso { -fx-border-color: #bd93f9; }
+
+.cabecalho-tetris {
+    -fx-text-fill: #FAEB92;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.cabecalho-forca {
+    -fx-text-fill: #00ffcc;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.cabecalho-letroso {
+    -fx-text-fill: #bd93f9;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.linha-ranking {
+    -fx-background-color: #23263a;
+    -fx-background-radius: 4px;
+    -fx-padding: 6px 10px;
+}
+
+.posicao-ranking {
+    -fx-text-fill: #a6accd;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.ouro { -fx-text-fill: #FAEB92; }
+.prata { -fx-text-fill: #e0e4ff; }
+.bronze { -fx-text-fill: #ffb86c; }
+
+.nome-ranking {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.valor-ranking {
+    -fx-text-fill: #50fa7b;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.sem-registros {
+    -fx-text-fill: #676e95;
+    -fx-font-size: 12px;
+    -fx-padding: 10px 0 0 0;
+}
+
+.rodape-arquivo {
+    -fx-text-fill: #676e95;
+    -fx-font-size: 12px;
+}

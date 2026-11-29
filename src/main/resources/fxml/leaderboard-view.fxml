@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="680.0" prefWidth="880.0"
+            styleClass="fundo-leaderboard"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="arcade.controller.LeaderboardController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="18.0" right="24.0" bottom="10.0" left="24.0" />
+            </padding>
+            <Button onAction="#voltarMenu" styleClass="botao-voltar" text="← MENU" />
+            <Label styleClass="titulo-leaderboard" text="★ HALL DA FAMA ★" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#limparPlacar" styleClass="botao-limpar" text="LIMPAR PLACAR" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="16.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="8.0" right="24.0" bottom="18.0" left="24.0" />
+            </padding>
+
+            <Label styleClass="subtitulo-retro"
+                   text="HIGH SCORES DO TETRIS E MENORES TEMPOS DE RESOLUÇÃO" />
+
+            <HBox alignment="TOP_CENTER" spacing="16.0" VBox.vgrow="ALWAYS">
+                <VBox spacing="10.0" styleClass="cartao-jogo, borda-tetris" HBox.hgrow="ALWAYS">
+                    <Label styleClass="cabecalho-tetris" text="TETRIS" />
+                    <VBox fx:id="boxTetris" spacing="6.0" />
+                </VBox>
+
+                <VBox spacing="10.0" styleClass="cartao-jogo, borda-forca" HBox.hgrow="ALWAYS">
+                    <Label styleClass="cabecalho-forca" text="FORCA" />
+                    <VBox fx:id="boxForca" spacing="6.0" />
+                </VBox>
+
+                <VBox spacing="10.0" styleClass="cartao-jogo, borda-letroso" HBox.hgrow="ALWAYS">
+                    <Label styleClass="cabecalho-letroso" text="LETROSO" />
+                    <VBox fx:id="boxLetroso" spacing="6.0" />
+                </VBox>
+            </HBox>
+
+            <Label fx:id="lblArquivo" styleClass="rodape-arquivo" text="Arquivo: leaderboard.txt" />
+        </VBox>
+    </center>
+</BorderPane>
