@@ -2,6 +2,8 @@ package arcade.controller;
 
 import arcade.models.BancoPalavras;
 import arcade.models.JogoForca;
+import arcade.models.Leaderboard;
+import arcade.models.Leaderboard.Jogo;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -27,6 +29,8 @@ public class ForcaController {
 
     // Model: as regras e o estado do jogo
     private final JogoForca jogo = new JogoForca(new BancoPalavras());
+    private final Leaderboard leaderboard = new Leaderboard();
+    private long inicioPartidaNs;
 
     /**
      * Tipos de mensagem. O Controller só escolhe a classe CSS;
@@ -54,6 +58,7 @@ public class ForcaController {
     private void iniciarNovoJogo() {
         try {
             jogo.iniciarNovoJogo();
+            inicioPartidaNs = System.nanoTime();
             txtLetra.setDisable(false);
             btnTentar.setDisable(false);
             btnNovoJogo.setVisible(false);
@@ -96,7 +101,10 @@ public class ForcaController {
 
     private void verificarFimDeJogo() {
         if (jogo.isVitoria()) {
-            mostrarAviso("PARABÉNS! Você acertou: " + jogo.getPalavraSecreta(), Tom.ACERTO);
+            long segundos = Math.max(1L, (System.nanoTime() - inicioPartidaNs) / 1_000_000_000L);
+            leaderboard.registrar(Jogo.FORCA, Leaderboard.getJogadorAtual(), segundos);
+            mostrarAviso("PARABÉNS! Você acertou: " + jogo.getPalavraSecreta()
+                    + " (" + segundos + "s - salvo no Leaderboard!)", Tom.ACERTO);
             encerrarPartida();
         } else if (jogo.isDerrota()) {
             mostrarAviso("GAME OVER! A palavra era: " + jogo.getPalavraSecreta(), Tom.ERRO);
